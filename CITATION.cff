@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this experiment, please cite it as below."
+title: "E000091: Extrapolation outside the training range: Wav-KAN, log-domain network and MLP on closed-form formulas"
+type: dataset
+authors:
+  - family-names: "Gomes de Barros"
+    given-names: "Vinicius"
+    orcid: "https://orcid.org/0009-0008-5124-9603"
+version: "1.0.0"
+date-released: "2026-12-25"
+license: CC-BY-4.0
+repository-code: "https://github.com/TheVini/experimentsAI-E000091"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/spaces/Vigomba/experimentsAI"
+    description: "Hugging Face Space listing all published experiments"
+abstract: "Structured networks (product units, arithmetic units) are said to extrapolate where dense networks do not, and wavelet KANs are used for physics-style regression. We trained an MLP, a Wav-KAN and a log-domain (product-unit) network of about 4 480 parameters on nine closed-form formulas with inputs in the lower 70% of each range and tested extrapolation on inputs in the upper 30% (10 seeds, newly generated samples, 12 independent tuning trials of 3 tuning seeds per arm and formula, selection by interpolation error only). The pre-registered claim that the structured network beats the MLP by a stated factor held in only 1 of 6 comparisons. The Wav-KAN extrapolated 3.8 to 10.5 times worse than the MLP on the additive formulas (Holm p < 0.0001), with error above that of predicting the mean, and the log-domain network was worse on mul1 (ratio 3.82), inconclusive on mul2 and better only on mul3 (0.47). Interpolation error did not predict extrapolation error. Scope is nine noise-free formulas and three small models."
+keywords:
+  - "extrapolation"
+  - "Wav-KAN"
+  - "product unit"
+  - "MLP"

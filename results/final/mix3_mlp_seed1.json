@@ -1,0 +1,17 @@
+{
+ "task": "mix3",
+ "arm": "mlp",
+ "seed": 1,
+ "data_seed": 101,
+ "cfg": {
+  "lr": 0.024354748927447375,
+  "weight_decay": 4.1720913983487513e-05,
+  "head_init_mult": 0.49215786471844974
+ },
+ "val_nrmse": 0.011190049350261688,
+ "test_nrmse": 0.007242131978273392,
+ "extrap_nrmse": 0.07232198119163513,
+ "train_seconds": 1.9115400170121575,
+ "diverged": false,
+ "params": 4545
+}

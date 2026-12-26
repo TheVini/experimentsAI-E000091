@@ -1,0 +1,17 @@
+{
+ "task": "add1",
+ "arm": "logmul",
+ "seed": 2,
+ "data_seed": 102,
+ "cfg": {
+  "lr": 0.01579679009933176,
+  "weight_decay": 0.0019194650557901858,
+  "head_init_mult": 1.5552397848141164
+ },
+ "val_nrmse": 0.005757697392255068,
+ "test_nrmse": 0.005628697108477354,
+ "extrap_nrmse": 0.2922213077545166,
+ "train_seconds": 3.470079523001914,
+ "diverged": false,
+ "params": 4487
+}

@@ -1,0 +1,17 @@
+{
+ "task": "add1",
+ "arm": "mlp",
+ "seed": 2,
+ "data_seed": 102,
+ "cfg": {
+  "lr": 0.013932537685312526,
+  "weight_decay": 7.008970660459479e-06,
+  "head_init_mult": 2.020557357555028
+ },
+ "val_nrmse": 0.005143515765666962,
+ "test_nrmse": 0.005384683609008789,
+ "extrap_nrmse": 0.9749112129211426,
+ "train_seconds": 2.1226198420044966,
+ "diverged": false,
+ "params": 4481
+}

@@ -1,0 +1,17 @@
+{
+ "task": "mul2",
+ "arm": "mlp",
+ "seed": 7,
+ "data_seed": 107,
+ "cfg": {
+  "lr": 0.02067970205873153,
+  "weight_decay": 1.4814379648263581e-06,
+  "head_init_mult": 1.3857980691398653
+ },
+ "val_nrmse": 0.005702069494873285,
+ "test_nrmse": 0.00429896917194128,
+ "extrap_nrmse": 0.14221881330013275,
+ "train_seconds": 2.0763568749971455,
+ "diverged": false,
+ "params": 4481
+}

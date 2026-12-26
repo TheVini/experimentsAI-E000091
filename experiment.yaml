@@ -1,0 +1,176 @@
+id: E000091
+title: 'Extrapolation outside the training range: Wav-KAN, log-domain network and MLP on closed-form formulas'
+slug: extrapolation-formulas
+status: concluded
+derived_from: E000027
+techniques:
+- wavelet KAN
+- log-domain product units
+- MLP
+- extrapolation split
+- independent tuning draws
+- equivalence testing (TOST)
+references:
+- title: Trask et al. (2018), Neural Arithmetic Logic Units (arXiv:1808.00508), found in the 2026-12-25 search
+  url: https://arxiv.org/abs/1808.00508
+  reason: dense networks extrapolate poorly on simple arithmetic; units with arithmetic structure extrapolate
+- title: Madsen and Johansen (2020), Neural Arithmetic Units (arXiv:2001.05016), found in the 2026-12-25 search
+  url: https://arxiv.org/abs/2001.05016
+  reason: NAU and NMU extrapolate arithmetic; closest line to the log-domain unit
+- title: 'Liu et al. (2024), KAN: Kolmogorov-Arnold Networks (arXiv:2404.19756), found in the 2026-12-25 search'
+  url: https://arxiv.org/abs/2404.19756
+  reason: accuracy and interpretability; no extrapolation comparison against product units found
+- title: E000027-r2 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000027-r2
+  reason: 'parent: same nine formulas, arms and protocol, interpolation only'
+fields:
+- scientific machine learning
+- symbolic regression
+hypothesis:
+  h1: When trained on the lower 70% of each input range and tested on the upper 30% (all inputs outside the training region),
+    the log-domain network has at most 0.5 times the extrapolation nRMSE of the MLP on each multiplicative formula, and the
+    Wav-KAN has at most 1.0 times that of the MLP on each additive formula; 6 confirmatory comparisons, Holm, 10 seeds, a
+    new sample per seed, each arm tuned with 12 independent trials of 3 tuning seeds on interpolation validation error.
+  h0: Each ratio is equivalent within +-10% (TOST, alpha 0.05) or worse than the threshold; comparisons that are neither a
+    difference nor equivalent are reported as inconclusive.
+  preregistered_on: '2026-12-25'
+  preregistered_commit: e09edb5
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- extrapolation
+- Wav-KAN
+- product unit
+- MLP
+pros:
+- 'Pre-registered thresholds and a counting rule (at least 5 of 6) fixed before the first tuning run, applied unchanged: the
+  claim that a structure matching the formula extrapolates is not supported, and the result is not borderline (1 of 6, with
+  the Wav-KAN 3.8 to 10.5 times worse than the MLP at Holm p < 0.0001)'
+- 'Clean separation of interpolation and extrapolation with selection blind to the extrapolation region: all three arms interpolate
+  to nRMSE 0.002 to 0.015 but differ by a factor up to 46 outside the training range, so interpolation quality does not predict
+  extrapolation'
+- 'The expectation written before the run was graded openly: right on the Wav-KAN (worse than the MLP on all three additive
+  formulas), wrong on the log-domain network (worse than the MLP on mul1, inconclusive on mul2); 270 final runs, none diverged,
+  10 seeds each on a new sample'
+cons:
+- Nine noise-free formulas on a positive domain written by the author who wrote the hypothesis, extrapolation tested only
+  in the upper 30% of every input range; other regions, noise or negative inputs could change the order
+- Three small architectures (about 4 480 parameters), full-batch training and a tuning that selects on interpolation validation
+  error only, so a configuration chosen to extrapolate could differ; the log-domain and Wav-KAN arms have more tuned structure
+  than the MLP
+- Ratios of large errors are sensitive to single seeds (ranges such as 0.05 to 0.42 for the log-domain network on mul1); medians
+  and ranges are reported, and the log-domain network results have wide intervals on 2 of the 3 multiplicative formulas
+potential_benefits: Warns against choosing a structured network (wavelet or product-unit) for use outside the training range
+  because it interpolates best, and shows that a local-basis network can fail worse than predicting the mean there
+conclusion: 'H1 is not supported: only 1 of the 6 pre-registered comparisons meets its threshold (rule: at least 5 of 6 for
+  supported). The log-domain network against the MLP on the multiplicative formulas gives extrapolation nRMSE ratios 3.82
+  on mul1 (95% CI [2.22, 6.59], Holm p = 0.0002, the MLP is better), 1.61 on mul2 (CI [0.81, 3.20], Holm p = 0.16, inconclusive)
+  and 0.473 on mul3 (CI [0.30, 0.74], Holm p = 0.0058, the log-domain network is better and below the 0.5 threshold); the
+  Wav-KAN against the MLP on the three additive formulas gives 3.80, 10.5 and 8.87 (Holm p < 0.0001 each, the MLP is better,
+  thresholds of 1.0 not met). The expectation written before the run was half right: the Wav-KAN extrapolates far worse than
+  the MLP, as expected (median extrapolation nRMSE 2.86, 3.81 and 2.86 on the additive formulas, worse than predicting the
+  mean, against 0.32 to 0.80 for the MLP), but the log-domain network did not extrapolate well on multiplicative formulas
+  (median 0.139, 0.398 and 0.101; the MLP 0.044, 0.197, 0.209) although its interpolation error is lowest or close to lowest.
+  Exploratory (uncorrected): the log-domain network has a lower extrapolation error than the MLP on add1 (ratio 0.40), add2
+  (0.69), mix1 (0.54), and a higher one on add3 (7.43); against the Wav-KAN it is 0.03 to 0.84 times as large on all nine
+  formulas. 0 of 270 final runs diverged. Caveat: nine noise-free positive-domain formulas written by the author, extrapolation
+  to the upper 30% of each range only, three small architectures.'
+abstract: Structured networks (product units, arithmetic units) are said to extrapolate where dense networks do not, and wavelet
+  KANs are used for physics-style regression. We trained an MLP, a Wav-KAN and a log-domain (product-unit) network of about
+  4 480 parameters on nine closed-form formulas with inputs in the lower 70% of each range and tested extrapolation on inputs
+  in the upper 30% (10 seeds, newly generated samples, 12 independent tuning trials of 3 tuning seeds per arm and formula,
+  selection by interpolation error only). The pre-registered claim that the structured network beats the MLP by a stated factor
+  held in only 1 of 6 comparisons. The Wav-KAN extrapolated 3.8 to 10.5 times worse than the MLP on the additive formulas
+  (Holm p < 0.0001), with error above that of predicting the mean, and the log-domain network was worse on mul1 (ratio 3.82),
+  inconclusive on mul2 and better only on mul3 (0.47). Interpolation error did not predict extrapolation error. Scope is nine
+  noise-free formulas and three small models.
+concluded_on: '2026-12-25'
+findings:
+- id: F-161
+  kind: negative
+  statement: 'The pre-registered claim that a structure matching the formula extrapolates better than an MLP is not supported:
+    only 1 of 6 comparisons meets its threshold. Log-domain network / MLP extrapolation nRMSE ratio on multiplicative formulas:
+    3.82 on mul1 (95% CI [2.22, 6.59], Holm p = 0.0002, the MLP is better), 1.61 on mul2 (CI [0.81, 3.20], Holm p = 0.16,
+    inconclusive) and 0.473 on mul3 (CI [0.30, 0.74], Holm p = 0.0058, better, threshold 0.5 met); 10 seeds, 12 independent
+    tuning trials of 3 seeds per arm.'
+- id: F-162
+  kind: negative
+  statement: The Wav-KAN extrapolates 3.80, 10.5 and 8.87 times worse than a parameter-matched MLP on the three additive formulas
+    (95% CIs [3.26, 4.44], [8.98, 12.3], [6.53, 12.1], Holm p < 0.0001, Cohen's d +8.5 to +14.8); its median extrapolation
+    nRMSE is 2.86, 3.81 and 2.86, worse than predicting the training mean, while its interpolation nRMSE is 0.002 to 0.005,
+    the lowest of the three arms on add1 and add2.
+- id: F-163
+  kind: positive
+  statement: 'Exploratory (uncorrected): the log-domain network has lower extrapolation error than the MLP on add1 (ratio
+    0.396, 95% CI [0.278, 0.563]), add2 (0.693), and mix1 (0.541) and higher on add3 (7.43, CI [5.26, 10.5]); it is 0.03 to
+    0.84 times the Wav-KAN''s error on all nine formulas; interpolation error (0.002 to 0.015 for all arms) does not predict
+    extrapolation error (0.04 to 5.2).'
+ers:
+  conclusion:
+    date: '2026-12-25'
+    N: 2.5
+    E: 4.0
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 2.5
+    justification:
+      N: 'The two 2026-12-25 searches (snippet-level) found NALU and NAU/NMU on extrapolating arithmetic with structured units,
+        KAN papers with mixed reports on extrapolation (a spline KAN worse than an MLP outside its grid in one small project,
+        better in an energy-modelling paper) and a rational ANOVA preprint on spline bases outside their support, and no benchmark
+        of a wavelet KAN against a product-unit network and an MLP on out-of-range closed-form formulas: known models on a
+        new evaluation region of the formulas of E000027-r2.'
+      E: 10 seeds per cell, each on a new sample, 9 formulas, 12 independent tuning trials of 3 seeds per arm; the Wav-KAN
+        against MLP ratios are 3.80, 10.5 and 8.87 (Cohen's d +8.5 to +14.8, Holm p < 0.0001) and the log-domain network is
+        worse on mul1 (3.82, Holm p = 0.0002), but all formulas are synthetic and noise-free, written by the author, and the
+        log-domain results have wide intervals on 2 of 3 formulas.
+      R: Pinned uv.lock, committed code, plan pushed before the first tuning run (commit e09edb5); one-command script; no
+        download (synthetic data); 01:53:50 of summed run time (about 1 h 55 min wall); no clean-clone run and no third-party
+        reproduction.
+      T: 'TRL 3: laboratory comparison of three small network types on nine synthetic formulas; no application.'
+      A: 'Practical gain: a usable warning for scientific regression, since a wavelet KAN that interpolates to 0.002 to 0.005
+        nRMSE can be 3.8 to 10.5 times worse than a plain MLP outside the training range and worse than predicting the mean,
+        and the log-domain network is not safe either; no model improvement.'
+      C: Extrapolation of scientific and symbolic regression models, and the KAN versus MLP debate, are active topics (many
+        2026 papers in the searches), though not central.
+    search_queries:
+    - extrapolation outside training range neural arithmetic logic units product units Kolmogorov-Arnold networks closed-form
+      formulas comparison MLP
+    - KAN B-spline wavelet basis extrapolation outside training range fails localized basis functions compared to MLP
+  last_commit:
+    date: '2026-12-25'
+    N: 2.5
+    E: 4.0
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 2.5
+    justification:
+      N: 'The two 2026-12-25 searches (snippet-level) found NALU and NAU/NMU on extrapolating arithmetic with structured units,
+        KAN papers with mixed reports on extrapolation (a spline KAN worse than an MLP outside its grid in one small project,
+        better in an energy-modelling paper) and a rational ANOVA preprint on spline bases outside their support, and no benchmark
+        of a wavelet KAN against a product-unit network and an MLP on out-of-range closed-form formulas: known models on a
+        new evaluation region of the formulas of E000027-r2.'
+      E: 10 seeds per cell, each on a new sample, 9 formulas, 12 independent tuning trials of 3 seeds per arm; the Wav-KAN
+        against MLP ratios are 3.80, 10.5 and 8.87 (Cohen's d +8.5 to +14.8, Holm p < 0.0001) and the log-domain network is
+        worse on mul1 (3.82, Holm p = 0.0002), but all formulas are synthetic and noise-free, written by the author, and the
+        log-domain results have wide intervals on 2 of 3 formulas.
+      R: Pinned uv.lock, committed code, plan pushed before the first tuning run (commit e09edb5); one-command script; no
+        download (synthetic data); 01:53:50 of summed run time (about 1 h 55 min wall); no clean-clone run and no third-party
+        reproduction.
+      T: 'TRL 3: laboratory comparison of three small network types on nine synthetic formulas; no application.'
+      A: 'Practical gain: a usable warning for scientific regression, since a wavelet KAN that interpolates to 0.002 to 0.005
+        nRMSE can be 3.8 to 10.5 times worse than a plain MLP outside the training range and worse than predicting the mean,
+        and the log-domain network is not safe either; no model improvement.'
+      C: Extrapolation of scientific and symbolic regression models, and the KAN versus MLP debate, are active topics (many
+        2026 papers in the searches), though not central.
+    search_queries:
+    - extrapolation outside training range neural arithmetic logic units product units Kolmogorov-Arnold networks closed-form
+      formulas comparison MLP
+    - KAN B-spline wavelet basis extrapolation outside training range fails localized basis functions compared to MLP

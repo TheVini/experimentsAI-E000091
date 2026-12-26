@@ -1,0 +1,17 @@
+{
+ "task": "mul3",
+ "arm": "wav",
+ "seed": 4,
+ "data_seed": 104,
+ "cfg": {
+  "lr": 0.02670996739314891,
+  "weight_decay": 3.3928052123576696e-06,
+  "head_init_mult": 0.21190496746281037
+ },
+ "val_nrmse": 0.009792610071599483,
+ "test_nrmse": 0.01105355005711317,
+ "extrap_nrmse": 2.0856568813323975,
+ "train_seconds": 11.117468968004687,
+ "diverged": false,
+ "params": 4589
+}
